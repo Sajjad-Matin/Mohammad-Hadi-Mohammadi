@@ -24,3 +24,15 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Contact form setup
+
+The contact form sends messages through [EmailJS](https://www.emailjs.com/). Create an EmailJS email service and template, then add these values to `.env.local` in the project root:
+
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+Configure the EmailJS template to use `{{from_name}}`, `{{from_email}}`, `{{reply_to}}`, and `{{message}}`. Restart the development server after adding or changing environment variables. For deployment, add the same variables to your hosting provider's environment settings.
